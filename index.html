@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZS Scorpion 256 — Home</title>
+<link rel="stylesheet" href="scorpion.css">
+<style>
+/* ---- Boot screen ---- */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.6s ease;
+}
+#boot-screen.fade-out { opacity: 0; pointer-events: none; }
+#boot-terminal {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(8px, 1.5vw, 13px);
+  color: #D7D7D7;
+  max-width: 640px;
+  width: 90%;
+  line-height: 2.2;
+}
+#boot-terminal .line { display: block; opacity: 0; }
+#boot-terminal .line.show { opacity: 1; }
+#boot-terminal .cyan { color: #00FFFF; }
+#boot-terminal .yellow { color: #FFFF00; }
+#boot-terminal .green { color: #00FF00; }
+#boot-terminal .red { color: #FF0000; }
+#boot-terminal .grey { color: #888; }
+
+.boot-bar-wrap {
+  margin-top: 24px;
+  display: none;
+}
+.boot-bar-wrap.show { display: block; }
+.boot-bar-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #00D7D7;
+  margin-bottom: 8px;
+}
+.boot-bar {
+  width: 320px;
+  height: 16px;
+  border: 1px solid #00D7D7;
+  position: relative;
+  overflow: hidden;
+}
+.boot-bar-fill {
+  height: 100%;
+  background: #00D7D7;
+  width: 0%;
+  transition: width 1.8s linear;
+  box-shadow: 0 0 12px rgba(0,215,215,0.6);
+}
+#skip-btn {
+  margin-top: 32px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #555;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: none;
+}
+#skip-btn.show { display: inline-block; }
+#skip-btn:hover { color: #aaa; }
+
+/* ---- Hero ---- */
+.hero {
+  padding: var(--sp-10) 0 var(--sp-9);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,215,215,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--accent-r);
+  letter-spacing: 0.12em;
+  margin-bottom: var(--sp-4);
+}
+.hero h1 {
+  font-size: clamp(18px, 4vw, 38px);
+  margin-bottom: var(--sp-4);
+  line-height: 1.3;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent-yb);
+  text-shadow: 0 0 24px rgba(255,255,0,0.35);
+}
+.hero-sub {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: var(--sp-6);
+  line-height: 1.7;
+}
+.hero-sub span[data-ru] { display: none; }
+
+.hero-stats {
+  display: flex;
+  gap: var(--sp-7);
+  margin-top: var(--sp-7);
+  flex-wrap: wrap;
+}
+.hero-stat .num {
+  font-family: var(--font-pixel);
+  font-size: clamp(16px, 3vw, 28px);
+  color: var(--accent-b);
+  display: block;
+  text-shadow: 0 0 16px rgba(0,255,255,0.4);
+}
+.hero-stat .lbl {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---- Spec table ---- */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: var(--sp-5);
+}
+.spec-table td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+.spec-table td:first-child {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-muted);
+  width: 180px;
+  white-space: nowrap;
+}
+.spec-table td:last-child { color: var(--accent-b); }
+
+/* ---- Sections grid ---- */
+.sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-7);
+}
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--sp-5);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  transition: border-color 180ms, box-shadow 180ms, transform 180ms;
+  position: relative;
+  overflow: hidden;
+}
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--card-accent, var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease);
+}
+.section-card:hover::before { transform: scaleX(1); }
+.section-card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 0 24px rgba(0,215,215,0.07);
+  transform: translateY(-2px);
+}
+.section-card .icon {
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.section-card h3 {
+  font-size: 9px;
+  margin-bottom: 0;
+  color: var(--card-color, var(--accent-b));
+}
+.section-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.section-card .arrow {
+  margin-top: auto;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--card-color, var(--accent));
+  align-self: flex-end;
+}
+</style>
+</head>
+<body>
+
+<!-- Boot screen -->
+<div id="boot-screen">
+  <div id="boot-terminal">
+    <span class="line" id="l1"><span class="grey">© 1991 Scorpion Research Ltd.</span></span>
+    <span class="line" id="l2"><span class="cyan">ZS SCORPION 256</span> <span class="grey">v2.94 ROM</span></span>
+    <span class="line" id="l3"><span class="grey">Memory check: </span><span class="green">256K RAM ... OK</span></span>
+    <span class="line" id="l4"><span class="grey">CMOS: </span><span class="green">OK</span>  <span class="grey">FDD: </span><span class="green">OK</span>  <span class="grey">HDD: </span><span class="yellow">none</span></span>
+    <span class="line" id="l5"><span class="grey">Beta 128 TR-DOS: </span><span class="green">v5.03</span></span>
+    <span class="line" id="l6">&nbsp;</span>
+    <span class="line" id="l7"><span class="cyan">ZX Spectrum 128K</span> <span class="grey">compatible mode</span></span>
+    <span class="line" id="l8"><span class="grey">Loading main menu</span><span class="cursor white"></span></span>
+  </div>
+  <div class="boot-bar-wrap" id="boot-bar-wrap">
+    <div class="boot-bar-label">LOADING</div>
+    <div class="boot-bar"><div class="boot-bar-fill" id="boot-bar-fill"></div></div>
+  </div>
+  <button id="skip-btn" onclick="skipBoot()">[ PRESS SPACE TO SKIP ]</button>
+</div>
+
+<!-- Spectrum strip -->
+<div class="spectrum-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- Nav -->
+<nav class="site-nav">
+  <a href="index.html" class="brand">ZS <span>SCORPION</span> 256</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active" data-en="Home" data-ru="Главная">Home</a></li>
+    <li><a href="history.html" data-en="History" data-ru="История">History</a></li>
+    <li><a href="gallery.html" data-en="Gallery" data-ru="Галерея">Gallery</a></li>
+    <li><a href="software.html" data-en="Software" data-ru="Программы">Software</a></li>
+    <li><a href="hardware.html" data-en="Hardware" data-ru="Железо">Hardware</a></li>
+    <li><a href="mods.html" data-en="Mods" data-ru="Модификации">Mods</a></li>
+    <li><a href="credits.html" data-en="Credits" data-ru="Авторы">Credits</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="setLang('ru')" id="btn-ru">RU</button>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow" data-en="SAINT PETERSBURG, RUSSIA — 1991" data-ru="САНКТ-ПЕТЕРБУРГ, РОССИЯ — 1991">SAINT PETERSBURG, RUSSIA — 1991</div>
+      <h1>ZS Scorpion <em>256</em><br>The Soviet Spectrum<span class="cursor"></span></h1>
+      <p class="hero-sub">
+        <span data-en>A legendary ZX Spectrum clone engineered in Russia. 256 KB RAM, turbo mode, TR-DOS, and a generation of programmers.</span>
+        <span data-ru style="display:none">Легендарный советский клон ZX Spectrum. 256 КБ ОЗУ, режим турбо, TR-DOS и целое поколение программистов.</span>
+      </p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="history.html" class="btn" data-en="Explore History" data-ru="История">Explore History</a>
+        <a href="hardware.html" class="btn yellow" data-en="Get ROMs &amp; Schematics" data-ru="Схемы и ПЗУ">Get ROMs &amp; Schematics</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num">256</span><span class="lbl" data-en="KB RAM" data-ru="КБ ОЗУ">KB RAM</span></div>
+        <div class="hero-stat"><span class="num">7/14</span><span class="lbl" data-en="MHz Turbo" data-ru="МГц Турбо">MHz Turbo</span></div>
+        <div class="hero-stat"><span class="num">1991</span><span class="lbl" data-en="First produced" data-ru="Год выпуска">First produced</span></div>
+        <div class="hero-stat"><span class="num">~20K</span><span class="lbl" data-en="Units made" data-ru="Произведено">Units made</span></div>
+      </div>
+    </section>
+
+    <hr class="px-divider bright">
+
+    <!-- Quick specs -->
+    <section>
+      <h2 data-en="QUICK SPECS" data-ru="КРАТКИЕ ХАРАКТЕРИСТИКИ">QUICK SPECS</h2>
+      <table class="spec-table">
+        <tr><td data-en="CPU" data-ru="Процессор">CPU</td><td>Z80A — 3.5 / 7 / 14 MHz</td></tr>
+        <tr><td data-en="RAM" data-ru="ОЗУ">RAM</td><td>256 KB (expandable to 1 MB)</td></tr>
+        <tr><td data-en="ROM" data-ru="ПЗУ">ROM</td><td>64 KB (Scorpion BIOS + TR-DOS)</td></tr>
+        <tr><td data-en="Video" data-ru="Видео">Video</td><td>256×192, 15 colors + flash</td></tr>
+        <tr><td data-en="Sound" data-ru="Звук">Sound</td><td>AY-3-8910 / Beeper</td></tr>
+        <tr><td data-en="Storage" data-ru="Накопитель">Storage</td><td>TR-DOS 5.03 (Beta 128 FDD)</td></tr>
+        <tr><td data-en="Bus" data-ru="Шина">Bus</td><td>General Sound / SMUC expansion</td></tr>
+        <tr><td data-en="Origin" data-ru="Происхождение">Origin</td><td data-en="Saint Petersburg, Russia" data-ru="Санкт-Петербург, Россия">Saint Petersburg, Russia</td></tr>
+      </table>
+    </section>
+
+    <hr class="px-divider">
+
+    <!-- Section cards -->
+    <section>
+      <h2 data-en="EXPLORE THE ARCHIVE" data-ru="ИЗУЧИТЬ АРХИВ">EXPLORE THE ARCHIVE</h2>
+      <div class="sections-grid">
+
+        <a href="history.html" class="section-card" style="--card-accent:#00FFFF;--card-color:#00FFFF">
+          <div class="icon">📖</div>
+          <h3 data-en="HISTORY" data-ru="ИСТОРИЯ">HISTORY</h3>
+          <p data-en="From Leningrad ZX to Scorpion — the full story of Russia's finest Spectrum clone." data-ru="От Leningrad ZX до Scorpion — полная история лучшего советского клона.">From Leningrad ZX to Scorpion — the full story of Russia's finest Spectrum clone.</p>
+          <span class="arrow">→ READ</span>
+        </a>
+
+        <a href="gallery.html" class="section-card" style="--card-accent:#FFFF00;--card-color:#FFFF00">
+          <div class="icon">📷</div>
+          <h3 data-en="PHOTO GALLERY" data-ru="ФОТОГАЛЕРЕЯ">PHOTO GALLERY</h3>
+          <p data-en="PCB photos, motherboard close-ups, case variants, and hardware revisions." data-ru="Фото плат, вариантов корпусов и аппаратных ревизий.">PCB photos, motherboard close-ups, case variants, and hardware revisions.</p>
+          <span class="arrow">→ VIEW</span>
+        </a>
+
+        <a href="software.html" class="section-card" style="--card-accent:#00FF00;--card-color:#00FF00">
+          <div class="icon">💾</div>
+          <h3 data-en="SOFTWARE" data-ru="ПРОГРАММЫ">SOFTWARE</h3>
+          <p data-en="Games, demos, system utilities and apps optimized for Scorpion hardware." data-ru="Игры, демо, системные утилиты для Scorpion.">Games, demos, system utilities and apps optimized for Scorpion hardware.</p>
+          <span class="arrow">→ BROWSE</span>
+        </a>
+
+        <a href="hardware.html" class="section-card" style="--card-accent:#FF0000;--card-color:#FF0000">
+          <div class="icon">⚙️</div>
+          <h3 data-en="HARDWARE DOCS" data-ru="ДОКУМЕНТАЦИЯ">HARDWARE DOCS</h3>
+          <p data-en="Schematics, PCB layouts, ROM dumps, and technical manuals for all revisions." data-ru="Схемы, разводки плат, дампы ПЗУ и технические руководства.">Schematics, PCB layouts, ROM dumps, and technical manuals for all revisions.</p>
+          <span class="arrow">→ DOWNLOAD</span>
+        </a>
+
+        <a href="mods.html" class="section-card" style="--card-accent:#FF00FF;--card-color:#FF00FF">
+          <div class="icon">🔧</div>
+          <h3 data-en="MODIFICATIONS" data-ru="МОДИФИКАЦИИ">MODIFICATIONS</h3>
+          <p data-en="Community-sourced hardware mods: turbo upgrades, MIDI, video output, SD card." data-ru="Аппаратные модификации: турбо, MIDI, видеовыход, SD-карта.">Community-sourced hardware mods: turbo upgrades, MIDI, video output, SD card.</p>
+          <span class="arrow">→ EXPLORE</span>
+        </a>
+
+        <a href="credits.html" class="section-card" style="--card-accent:#D7D7D7;--card-color:#D7D7D7">
+          <div class="icon">👥</div>
+          <h3 data-en="CONTRIBUTORS" data-ru="АВТОРЫ">CONTRIBUTORS</h3>
+          <p data-en="The people who built the machine, wrote the software, and kept the community alive." data-ru="Люди, создавшие машину, написавшие программы и поддерживающие сообщество.">The people who built the machine and kept the community alive.</p>
+          <span class="arrow">→ CREDITS</span>
+        </a>
+
+      </div>
+    </section>
+
+    <hr class="px-divider" style="margin-top: 64px;">
+
+    <!-- Latest note -->
+    <section style="padding: var(--sp-5) 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <span style="font-size:12px; color:var(--text-muted);" data-en="This archive is maintained by the retro computing community." data-ru="Этот архив поддерживается сообществом ретрокомпьютеров.">This archive is maintained by the retro computing community.</span>
+      <a href="credits.html" class="btn" style="font-size:7px" data-en="Contribute →" data-ru="Внести вклад →">Contribute →</a>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <div class="brand-footer">ZS SCORPION 256</div>
+    <div style="margin-top:8px;font-size:12px;color:var(--text-muted);" data-en="A community archive. Not affiliated with original manufacturers." data-ru="Архив сообщества. Не связан с производителями.">A community archive. Not affiliated with original manufacturers.</div>
+  </div>
+  <div style="font-size:12px;color:var(--text-muted)">
+    <span data-en="Saint Petersburg · Est. 1991" data-ru="Санкт-Петербург · Осн. 1991">Saint Petersburg · Est. 1991</span>
+  </div>
+</footer>
+
+<script>
+// ---- Language ----
+function setLang(lang) {
+  localStorage.setItem('zs-lang', lang);
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (el.hasAttribute('data-ru')) {
+      el.style.display = lang === 'ru' ? 'none' : '';
+    } else {
+      if (lang === 'ru' && el.getAttribute('data-en') !== null && el.hasAttribute('data-ru') === false) {
+        // check for text attributes
+      }
+      const enTxt = el.getAttribute('data-en');
+      const ruTxt = el.getAttribute('data-ru');
+      if (enTxt && ruTxt) el.textContent = lang === 'ru' ? ruTxt : enTxt;
+    }
+  });
+  // Handle paired span elements with data-en / data-ru as display switches
+  document.querySelectorAll('span[data-en]').forEach(el => {
+    el.style.display = lang === 'en' ? '' : 'none';
+  });
+  document.querySelectorAll('span[data-ru]').forEach(el => {
+    el.style.display = lang === 'ru' ? '' : 'none';
+  });
+}
+
+const savedLang = localStorage.getItem('zs-lang') || 'en';
+if (savedLang === 'ru') setLang('ru');
+
+// ---- Boot sequence ----
+const bootShown = sessionStorage.getItem('zs-boot');
+const lines = ['l1','l2','l3','l4','l5','l6','l7','l8'];
+let booting = true;
+
+function skipBoot() {
+  booting = false;
+  finishBoot();
+}
+
+function finishBoot() {
+  sessionStorage.setItem('zs-boot','1');
+  const bs = document.getElementById('boot-screen');
+  bs.classList.add('fade-out');
+  setTimeout(() => bs.remove(), 700);
+}
+
+if (bootShown) {
+  document.getElementById('boot-screen').remove();
+} else {
+  let delay = 400;
+  lines.forEach((id, i) => {
+    setTimeout(() => {
+      if (!booting) return;
+      const el = document.getElementById(id);
+      if (el) el.classList.add('show');
+      if (i === lines.length - 1) {
+        setTimeout(() => {
+          if (!booting) return;
+          const bw = document.getElementById('boot-bar-wrap');
+          const skipBtn = document.getElementById('skip-btn');
+          bw.classList.add('show');
+          skipBtn.classList.add('show');
+          setTimeout(() => {
+            if (!booting) return;
+            document.getElementById('boot-bar-fill').style.width = '100%';
+          }, 100);
+          setTimeout(() => { if (booting) finishBoot(); }, 2200);
+        }, 300);
+      }
+    }, delay);
+    delay += i < 2 ? 500 : 300;
+  });
+}
+
+// Tweaks
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').style.display = 'block';
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').style.display = 'none';
+});
+window.parent.postMessage({type:'__edit_mode_available'},'*');
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"accentColor":"#00D7D7","bootSkip":false,"showStats":true}/*EDITMODE-END*/;
+</script>
+
+<!-- Tweaks panel -->
+<div id="tweaks-panel" style="display:none;position:fixed;bottom:20px;right:20px;background:#111;border:1px solid #00D7D7;padding:20px;z-index:9998;min-width:220px;font-family:'Press Start 2P',monospace;font-size:8px;color:#D7D7D7;">
+  <div style="color:#00FFFF;margin-bottom:16px;font-size:9px;">TWEAKS</div>
+  <label style="display:block;margin-bottom:12px;">
+    <input type="checkbox" id="tweak-skip" onchange="sessionStorage.removeItem('zs-boot');location.reload()"> Reset boot screen
+  </label>
+  <label style="display:block;margin-bottom:12px;">
+    Accent:
+    <select id="tweak-accent" style="background:#000;color:#0FF;border:1px solid #0FF;font-family:inherit;font-size:7px;margin-top:4px;width:100%;" onchange="document.documentElement.style.setProperty('--accent',this.value);document.documentElement.style.setProperty('--accent-b',this.value)">
+      <option value="#00D7D7">Cyan</option>
+      <option value="#00D700">Green</option>
+      <option value="#D700D7">Magenta</option>
+    </select>
+  </label>
+</div>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZS Scorpion 256 — Modifications</title>
+<link rel="stylesheet" href="scorpion.css">
+<style>
+.mods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--sp-4);
+}
+.mod-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--sp-5);
+  transition: border-color 200ms, box-shadow 200ms;
+  position: relative;
+}
+.mod-card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 0 20px rgba(0,215,215,0.06);
+}
+.mod-card-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.mod-header { display: flex; gap: var(--sp-3); align-items: flex-start; margin-bottom: var(--sp-3); }
+.mod-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.mod-title { font-family: var(--font-pixel); font-size: 9px; line-height: 1.6; }
+.mod-difficulty {
+  margin-left: auto; flex-shrink: 0;
+  font-family: var(--font-pixel); font-size: 6px;
+  padding: 3px 6px; border: 1px solid currentColor;
+}
+.diff-easy   { color: var(--accent-gb); }
+.diff-medium { color: var(--accent-yb); }
+.diff-hard   { color: var(--accent-rb); }
+.mod-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: var(--sp-3); }
+.mod-footer { display: flex; justify-content: space-between; align-items: center;
+  padding-top: var(--sp-3); border-top: 1px solid var(--border); }
+
+.diff-legend {
+  display: flex; gap: var(--sp-5); margin-bottom: var(--sp-6); flex-wrap: wrap;
+  padding: var(--sp-4); background: var(--surface); border: 1px solid var(--border);
+}
+.diff-legend-item { font-family: var(--font-pixel); font-size: 7px; display: flex; align-items: center; gap: var(--sp-2); }
+
+.mod-detail-header { font-family: var(--font-pixel); font-size: 8px; color: var(--accent-b); margin: var(--sp-4) 0 var(--sp-2); }
+.step-list { list-style: none; font-size: 13px; line-height: 2; counter-reset: steps; }
+.step-list li { counter-increment: steps; padding-left: 28px; position: relative; color: var(--text); }
+.step-list li::before { content: counter(steps) "."; position: absolute; left: 0;
+  font-family: var(--font-pixel); font-size: 7px; color: var(--accent-b); line-height: 2.2; }
+
+.warning-box {
+  border: 1px solid var(--accent-rb);
+  background: rgba(215,0,0,0.04);
+  padding: var(--sp-4); margin: var(--sp-4) 0;
+  font-size: 13px; color: var(--text-muted); line-height: 1.6;
+}
+.warning-box strong { color: var(--accent-rb); font-family: var(--font-pixel); font-size: 7px; display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="spectrum-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<nav class="site-nav">
+  <a href="index.html" class="brand">ZS <span>SCORPION</span> 256</a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-en="Home" data-ru="Главная">Home</a></li>
+    <li><a href="history.html" data-en="History" data-ru="История">History</a></li>
+    <li><a href="gallery.html" data-en="Gallery" data-ru="Галерея">Gallery</a></li>
+    <li><a href="software.html" data-en="Software" data-ru="Программы">Software</a></li>
+    <li><a href="hardware.html" data-en="Hardware" data-ru="Железо">Hardware</a></li>
+    <li><a href="mods.html" class="active" data-en="Mods" data-ru="Модификации">Mods</a></li>
+    <li><a href="credits.html" data-en="Credits" data-ru="Авторы">Credits</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="setLang('ru')" id="btn-ru">RU</button>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow" data-en="ARCHIVE / MODIFICATIONS" data-ru="АРХИВ / МОДИФИКАЦИИ">ARCHIVE / MODIFICATIONS</div>
+      <h1 data-en="Hardware Modifications" data-ru="Аппаратные модификации">Hardware Modifications<span class="cursor" style="background:#FF00FF"></span></h1>
+      <p data-en="Community-documented hardware mods for ZS Scorpion 256 and GMX. From simple upgrades to advanced expansions." data-ru="Аппаратные модификации для ZS Scorpion 256 и GMX, задокументированные сообществом.">Community-documented hardware mods for ZS Scorpion 256 and GMX.</p>
+    </div>
+
+    <div class="warning-box">
+      <strong data-en="⚠ DISCLAIMER" data-ru="⚠ ПРЕДУПРЕЖДЕНИЕ">⚠ DISCLAIMER</strong>
+      <span data-en>These modifications are provided by the community for educational purposes. Work on vintage hardware at your own risk. Always discharge capacitors, use ESD precautions, and work from verified schematics. This archive is not responsible for damaged hardware.</span>
+      <span data-ru style="display:none">Эти модификации предоставлены сообществом в образовательных целях. Работа с раритетным оборудованием — на ваш страх и риск. Всегда разряжайте конденсаторы, соблюдайте меры предосторожности против статики, используйте проверенные схемы.</span>
+    </div>
+
+    <div class="diff-legend">
+      <div class="diff-legend-item"><span class="mod-difficulty diff-easy">EASY</span> <span style="color:var(--text-muted);font-size:11px" data-en="Soldering iron + basic skills" data-ru="Паяльник + базовые навыки">Soldering iron + basic skills</span></div>
+      <div class="diff-legend-item"><span class="mod-difficulty diff-medium">MEDIUM</span> <span style="color:var(--text-muted);font-size:11px" data-en="SMD work, oscilloscope useful" data-ru="SMD-пайка, желателен осциллограф">SMD work, oscilloscope useful</span></div>
+      <div class="diff-legend-item"><span class="mod-difficulty diff-hard">HARD</span> <span style="color:var(--text-muted);font-size:11px" data-en="FPGA / advanced rework" data-ru="FPGA / сложный монтаж">FPGA / advanced rework</span></div>
+    </div>
+
+    <div class="mods-grid">
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:var(--accent-yb)"></div>
+        <div class="mod-header">
+          <div class="mod-icon">⚡</div>
+          <div>
+            <div class="mod-title" data-en="TURBO MODE SWITCH" data-ru="ПЕРЕКЛЮЧАТЕЛЬ ТУРБО">TURBO MODE SWITCH</div>
+          </div>
+          <span class="mod-difficulty diff-easy">EASY</span>
+        </div>
+        <p class="mod-desc" data-en="Add a manual toggle switch for 7 MHz turbo mode on v1.x boards that lack the built-in turbo circuit. Requires cutting one trace and adding a 74HC74 flip-flop." data-ru="Добавьте переключатель для режима турбо 7 МГц на платах v1.x без встроенной схемы турбо. Требуется перерезать одну дорожку и добавить триггер 74HC74.">Add a manual toggle switch for 7 MHz turbo mode on v1.x boards that lack the built-in turbo circuit.</p>
+        <div class="mod-footer">
+          <div><span class="tag yellow">v1.x</span><span class="tag cyan">CPU</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:#FF00FF"></div>
+        <div class="mod-header">
+          <div class="mod-icon">🎵</div>
+          <div>
+            <div class="mod-title" data-en="GENERAL SOUND EXPANSION" data-ru="РАСШИРЕНИЕ GENERAL SOUND">GENERAL SOUND EXPANSION</div>
+          </div>
+          <span class="mod-difficulty diff-medium">MEDIUM</span>
+        </div>
+        <p class="mod-desc" data-en="Install the General Sound (GS) card via the Scorpion expansion slot. Provides 4-channel 8-bit PCM audio with its own Z80 and 512 KB RAM. Many Scorpion demos require GS." data-ru="Установите карту General Sound (GS) в слот расширения Scorpion. 4-канальное 8-битное PCM-аудио с собственным Z80 и 512 КБ ОЗУ. Многие демо для Scorpion требуют GS.">Install the General Sound card. 4-channel 8-bit PCM with own Z80 and 512 KB RAM.</p>
+        <div class="mod-footer">
+          <div><span class="tag magenta">AUDIO</span><span class="tag cyan">ALL</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:var(--accent-rb)"></div>
+        <div class="mod-header">
+          <div class="mod-icon">💾</div>
+          <div>
+            <div class="mod-title" data-en="SD CARD / DIVMMC INTERFACE" data-ru="SD-КАРТА / ИНТЕРФЕЙС DIVMMC">SD CARD / DIVMMC INTERFACE</div>
+          </div>
+          <span class="mod-difficulty diff-medium">MEDIUM</span>
+        </div>
+        <p class="mod-desc" data-en="Replace the floppy drive with an SD card interface via DivMMC-compatible board. Supports ESXDOS for transparent file access. Preserves TR-DOS compatibility." data-ru="Замените дисковод SD-картой через плату, совместимую с DivMMC. Поддержка ESXDOS для прозрачного доступа к файлам. Совместимость с TR-DOS сохраняется.">Replace floppy with SD card via DivMMC-compatible board. ESXDOS, TR-DOS compatible.</p>
+        <div class="mod-footer">
+          <div><span class="tag red">STORAGE</span><span class="tag cyan">ALL</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:var(--accent-gb)"></div>
+        <div class="mod-header">
+          <div class="mod-icon">📺</div>
+          <div>
+            <div class="mod-title" data-en="RGB / SCART VIDEO OUTPUT" data-ru="ВИДЕОВЫХОД RGB / SCART">RGB / SCART VIDEO OUTPUT</div>
+          </div>
+          <span class="mod-difficulty diff-easy">EASY</span>
+        </div>
+        <p class="mod-desc" data-en="Add a SCART connector for clean RGB output. The Scorpion outputs RGB directly from the ULA. This mod adds the proper impedance matching and sync mixing circuit for SCART or BNC." data-ru="Добавьте разъём SCART для чистого RGB-выхода. Scorpion выводит RGB прямо из ULA. Мод добавляет согласование импеданса и схему микширования синхронизации для SCART или BNC.">Add SCART for clean RGB output directly from the ULA. Impedance matching included.</p>
+        <div class="mod-footer">
+          <div><span class="tag green">VIDEO</span><span class="tag cyan">ALL</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:var(--accent-b)"></div>
+        <div class="mod-header">
+          <div class="mod-icon">🔌</div>
+          <div>
+            <div class="mod-title" data-en="SMUC IDE HARD DRIVE (GMX)" data-ru="IDE-ДИСК SMUC (GMX)">SMUC IDE HARD DRIVE (GMX)</div>
+          </div>
+          <span class="mod-difficulty diff-medium">MEDIUM</span>
+        </div>
+        <p class="mod-desc" data-en="Connect a CF card or IDE drive via the GMX SMUC expansion bus. Requires the SMUC IDE module and IS-DOS or ZXSND partitioning software. Supports drives up to 2 GB." data-ru="Подключите CF-карту или IDE-диск через шину SMUC на GMX. Требуется модуль SMUC IDE и ПО IS-DOS или ZXSND. Поддержка дисков до 2 ГБ.">Attach CF card or IDE drive via GMX SMUC bus. IS-DOS / ZXSND, up to 2 GB.</p>
+        <div class="mod-footer">
+          <div><span class="tag cyan">STORAGE</span><span class="tag red">GMX ONLY</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:var(--accent-yb)"></div>
+        <div class="mod-header">
+          <div class="mod-icon">🎹</div>
+          <div>
+            <div class="mod-title" data-en="MIDI INTERFACE" data-ru="MIDI-ИНТЕРФЕЙС">MIDI INTERFACE</div>
+          </div>
+          <span class="mod-difficulty diff-medium">MEDIUM</span>
+        </div>
+        <p class="mod-desc" data-en="Add a MIDI IN/OUT interface via a 6850 ACIA chip connected to the Scorpion expansion bus. Several music tracker programs support this. In/out on 5-pin DIN connectors." data-ru="Добавьте интерфейс MIDI IN/OUT через чип 6850 ACIA, подключённый к шине расширения Scorpion. Поддерживается рядом трекерных программ. Разъёмы DIN-5.">MIDI IN/OUT via 6850 ACIA on expansion bus. 5-pin DIN, tracker-compatible.</p>
+        <div class="mod-footer">
+          <div><span class="tag yellow">AUDIO</span><span class="tag cyan">ALL</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:var(--accent-rb)"></div>
+        <div class="mod-header">
+          <div class="mod-icon">🧠</div>
+          <div>
+            <div class="mod-title" data-en="1 MB RAM UPGRADE (v2.x)" data-ru="АПГРЕЙД ОЗУ ДО 1 МБ (v2.x)">1 MB RAM UPGRADE (v2.x)</div>
+          </div>
+          <span class="mod-difficulty diff-hard">HARD</span>
+        </div>
+        <p class="mod-desc" data-en="Upgrade a v2.x board to 1 MB RAM by replacing DRAM chips and modifying the memory controller. Requires careful trace cutting, wire mods, and a custom CPLD paging controller." data-ru="Апгрейд платы v2.x до 1 МБ ОЗУ: замена чипов DRAM и модификация контроллера памяти. Требует аккуратной перерезки дорожек, навесного монтажа и программируемого контроллера CPLD.">Upgrade v2.x to 1 MB RAM. DRAM replacement + custom CPLD paging controller.</p>
+        <div class="mod-footer">
+          <div><span class="tag red">ADVANCED</span><span class="tag yellow">v2.x</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card-accent" style="background:#0000FF"></div>
+        <div class="mod-header">
+          <div class="mod-icon">🌐</div>
+          <div>
+            <div class="mod-title" data-en="ETHERNET / Wi-Fi MODULE" data-ru="МОДУЛЬ ETHERNET / Wi-Fi">ETHERNET / Wi-Fi MODULE</div>
+          </div>
+          <span class="mod-difficulty diff-hard">HARD</span>
+        </div>
+        <p class="mod-desc" data-en="Connect a W5100 Ethernet module or ESP8266 Wi-Fi adapter to the SMUC bus (GMX) or directly to the Z80 bus. Enables ZX-NET TCP/IP stack and FTP transfers from a modern PC." data-ru="Подключите модуль Ethernet W5100 или Wi-Fi адаптер ESP8266 к шине SMUC (GMX) или напрямую к шине Z80. Поддержка стека ZX-NET TCP/IP и FTP-передачи с современного ПК.">W5100 Ethernet or ESP8266 Wi-Fi via SMUC bus. ZX-NET TCP/IP stack.</p>
+        <div class="mod-footer">
+          <div><span class="tag" style="color:#0000FF;border-color:#0000FF">NETWORK</span><span class="tag red">GMX BEST</span></div>
+          <a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="View Guide" data-ru="Руководство">View Guide</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div><div class="brand-footer">ZS SCORPION 256</div></div>
+  <div style="font-size:12px;color:var(--text-muted)">Saint Petersburg · Est. 1991</div>
+</footer>
+
+<script>
+function setLang(lang){
+  localStorage.setItem('zs-lang',lang);
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.getElementById('btn-ru').classList.toggle('active',lang==='ru');
+  document.querySelectorAll('[data-en],[data-ru]').forEach(el=>{
+    const en=el.getAttribute('data-en'),ru=el.getAttribute('data-ru');
+    if(el.tagName==='SPAN'&&el.hasAttribute('data-en')&&!ru){el.style.display=lang==='en'?'':'none';}
+    else if(el.tagName==='SPAN'&&el.hasAttribute('data-ru')&&!en){el.style.display=lang==='ru'?'':'none';}
+    else if(en&&ru){el.textContent=lang==='ru'?ru:en;}
+  });
+  document.querySelectorAll('span[data-en]').forEach(el=>{if(!el.getAttribute('data-ru'))el.style.display=lang==='en'?'':'none';});
+  document.querySelectorAll('span[data-ru]').forEach(el=>{if(!el.getAttribute('data-en'))el.style.display=lang==='ru'?'':'none';});
+}
+const sl=localStorage.getItem('zs-lang')||'en';
+document.getElementById('btn-'+sl).classList.add('active');
+if(sl==='ru')setLang('ru');
+</script>
+</body>
+</html>

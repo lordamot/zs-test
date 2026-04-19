@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZS Scorpion 256 — Hardware</title>
+<link rel="stylesheet" href="scorpion.css">
+<style>
+.hw-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:var(--sp-6); flex-wrap:wrap; }
+.hw-tab { font-family:var(--font-pixel); font-size:7px; background:transparent; border:none;
+  border-bottom:2px solid transparent; color:var(--text-muted); padding:var(--sp-3) var(--sp-5);
+  cursor:pointer; transition:all 150ms; white-space:nowrap; }
+.hw-tab:hover { color:var(--text); }
+.hw-tab.active { color:var(--accent-rb); border-bottom-color:var(--accent-rb); }
+.hw-panel { display:none; }
+.hw-panel.active { display:block; }
+
+/* File download cards */
+.dl-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:var(--sp-4); }
+.dl-card { background:var(--surface); border:1px solid var(--border); padding:var(--sp-5);
+  transition:border-color 180ms; }
+.dl-card:hover { border-color:var(--border-bright); }
+.dl-card-top { display:flex; align-items:flex-start; gap:var(--sp-3); margin-bottom:var(--sp-3); }
+.dl-icon { font-size:28px; flex-shrink:0; }
+.dl-title { font-family:var(--font-pixel); font-size:8px; color:var(--accent-b); line-height:1.7; }
+.dl-sub { font-size:11px; color:var(--text-muted); margin-top:4px; }
+.dl-meta { display:flex; justify-content:space-between; align-items:center; margin-top:var(--sp-3);
+  padding-top:var(--sp-3); border-top:1px solid var(--border); }
+.dl-size { font-family:var(--font-pixel); font-size:6px; color:var(--text-muted); }
+
+/* ROM table */
+.rom-table { width:100%; border-collapse:collapse; font-size:13px; }
+.rom-table th { font-family:var(--font-pixel); font-size:7px; color:var(--text-muted);
+  text-align:left; padding:var(--sp-2) var(--sp-3); border-bottom:1px solid var(--border-bright); }
+.rom-table td { padding:var(--sp-3); border-bottom:1px solid var(--border); vertical-align:top; }
+.rom-table td:first-child { font-family:var(--font-pixel); font-size:8px; color:var(--accent-yb); white-space:nowrap; }
+.rom-table td code { font-size:11px; color:var(--accent-gb); display:block; margin-top:4px; }
+.rom-table tr:hover td { background:rgba(0,215,215,0.03); }
+
+/* Schematic viewer placeholder */
+.schematic-viewer {
+  background:var(--surface); border:1px solid var(--border);
+  aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:var(--sp-4); position:relative; overflow:hidden;
+}
+.schematic-viewer svg { opacity:0.6; }
+.sch-label { font-family:var(--font-pixel); font-size:8px; color:var(--accent-b); text-align:center; }
+.sch-label span { display:block; font-size:7px; color:var(--text-muted); margin-top:6px; }
+
+.port-table { width:100%; border-collapse:collapse; font-size:12px; }
+.port-table th { font-family:var(--font-pixel); font-size:7px; color:var(--text-muted); text-align:left;
+  padding:var(--sp-2) var(--sp-3); border-bottom:1px solid var(--border-bright); }
+.port-table td { padding:var(--sp-2) var(--sp-3); border-bottom:1px solid var(--border); }
+.port-table td:first-child { font-family:var(--font-code); color:var(--accent-gb); font-size:12px; }
+.port-table td:nth-child(2) { font-family:var(--font-pixel); font-size:7px; color:var(--accent-b); }
+</style>
+</head>
+<body>
+<div class="spectrum-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<nav class="site-nav">
+  <a href="index.html" class="brand">ZS <span>SCORPION</span> 256</a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-en="Home" data-ru="Главная">Home</a></li>
+    <li><a href="history.html" data-en="History" data-ru="История">History</a></li>
+    <li><a href="gallery.html" data-en="Gallery" data-ru="Галерея">Gallery</a></li>
+    <li><a href="software.html" data-en="Software" data-ru="Программы">Software</a></li>
+    <li><a href="hardware.html" class="active" data-en="Hardware" data-ru="Железо">Hardware</a></li>
+    <li><a href="mods.html" data-en="Mods" data-ru="Модификации">Mods</a></li>
+    <li><a href="credits.html" data-en="Credits" data-ru="Авторы">Credits</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="setLang('ru')" id="btn-ru">RU</button>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow" data-en="ARCHIVE / HARDWARE" data-ru="АРХИВ / ЖЕЛЕЗО">ARCHIVE / HARDWARE</div>
+      <h1 data-en="Hardware Documentation" data-ru="Аппаратная документация">Hardware Documentation<span class="cursor" style="background:var(--accent-rb)"></span></h1>
+      <p data-en="Schematics, PCB layouts, ROM dumps, I/O port maps and technical manuals for all ZS Scorpion revisions." data-ru="Схемы, разводки плат, дампы ПЗУ, карты портов ввода/вывода и технические руководства для всех ревизий ZS Scorpion.">Schematics, PCB layouts, ROM dumps, I/O port maps and technical manuals for all ZS Scorpion revisions.</p>
+    </div>
+
+    <div class="hw-tabs">
+      <button class="hw-tab active" onclick="showTab('schematics',this)" data-en="SCHEMATICS" data-ru="СХЕМЫ">SCHEMATICS</button>
+      <button class="hw-tab" onclick="showTab('roms',this)" data-en="ROMs / FIRMWARE" data-ru="ПЗУ / ПРОШИВКИ">ROMs / FIRMWARE</button>
+      <button class="hw-tab" onclick="showTab('ports',this)" data-en="I/O PORT MAP" data-ru="КАРТА ПОРТОВ">I/O PORT MAP</button>
+      <button class="hw-tab" onclick="showTab('manuals',this)" data-en="MANUALS" data-ru="РУКОВОДСТВА">MANUALS</button>
+    </div>
+
+    <!-- SCHEMATICS -->
+    <div class="hw-panel active" id="tab-schematics">
+      <div class="schematic-viewer" style="margin-bottom:var(--sp-5)">
+        <svg width="480" height="200" viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- CPU block -->
+          <rect x="40" y="60" width="80" height="80" fill="#001a00" stroke="#00FF00" stroke-width="1.5"/>
+          <text x="80" y="95" font-size="9" fill="#00FF00" font-family="monospace" text-anchor="middle">Z80A</text>
+          <text x="80" y="108" font-size="7" fill="#00D700" font-family="monospace" text-anchor="middle">CPU</text>
+          <!-- RAM block -->
+          <rect x="180" y="40" width="80" height="50" fill="#00001a" stroke="#0000FF" stroke-width="1.5"/>
+          <text x="220" y="68" font-size="8" fill="#0000FF" font-family="monospace" text-anchor="middle">256K RAM</text>
+          <!-- ROM block -->
+          <rect x="180" y="110" width="80" height="50" fill="#1a0000" stroke="#FF0000" stroke-width="1.5"/>
+          <text x="220" y="138" font-size="8" fill="#FF0000" font-family="monospace" text-anchor="middle">64K ROM</text>
+          <!-- ULA -->
+          <rect x="320" y="40" width="70" height="50" fill="#0a001a" stroke="#D700D7" stroke-width="1.5"/>
+          <text x="355" y="68" font-size="8" fill="#D700D7" font-family="monospace" text-anchor="middle">ULA</text>
+          <!-- AY -->
+          <rect x="320" y="110" width="70" height="50" fill="#001a0a" stroke="#00D700" stroke-width="1.5"/>
+          <text x="355" y="138" font-size="8" fill="#00D700" font-family="monospace" text-anchor="middle">AY-3-8910</text>
+          <!-- Bus lines -->
+          <line x1="120" y1="100" x2="180" y2="65" stroke="#00FF00" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="120" y1="100" x2="180" y2="135" stroke="#FF0000" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="260" y1="65" x2="320" y2="65" stroke="#0000FF" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="260" y1="135" x2="320" y2="135" stroke="#00D700" stroke-width="1" stroke-dasharray="4,3"/>
+          <!-- Labels -->
+          <text x="148" y="75" font-size="6" fill="#888" font-family="monospace">A+D BUS</text>
+          <text x="265" y="60" font-size="6" fill="#888" font-family="monospace">VIDEO</text>
+          <text x="265" y="130" font-size="6" fill="#888" font-family="monospace">AUDIO</text>
+        </svg>
+        <div class="sch-label" data-en="ZS Scorpion 256 — Block Diagram" data-ru="ZS Scorpion 256 — Блок-схема">ZS Scorpion 256 — Block Diagram
+          <span data-en="Interactive schematic viewer — select a revision below to view full PDF" data-ru="Интерактивный просмотр схем — выберите ревизию ниже для просмотра PDF">Interactive schematic viewer — select a revision below to view full PDF</span>
+        </div>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">📐</div>
+            <div>
+              <div class="dl-title" data-en="Scorpion 256 v1.x Schematic" data-ru="Схема Scorpion 256 v1.x">Scorpion 256 v1.x Schematic</div>
+              <div class="dl-sub" data-en="Original 1991 board. Full circuit diagram including ULA, RAM paging controller, Beta 128 interface." data-ru="Оригинальная плата 1991 года. Полная принципиальная схема: ULA, контроллер страниц ОЗУ, Beta 128.">Original 1991 board. Full circuit diagram.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag cyan">PDF</span><span class="tag yellow">A3</span></div>
+            <div class="dl-size">1.2 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">📐</div>
+            <div>
+              <div class="dl-title" data-en="Scorpion 256 v2.94 Schematic" data-ru="Схема Scorpion 256 v2.94">Scorpion 256 v2.94 Schematic</div>
+              <div class="dl-sub" data-en="1993 revision with turbo mode. Includes clock generator circuit and turbo switch wiring." data-ru="Ревизия 1993 с турборежимом. Включает схему генератора тактовой частоты и цепь переключения турбо.">1993 revision with turbo mode.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag cyan">PDF</span><span class="tag yellow">A3</span></div>
+            <div class="dl-size">1.4 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">📐</div>
+            <div>
+              <div class="dl-title" data-en="Scorpion GMX Schematic" data-ru="Схема Scorpion GMX">Scorpion GMX Schematic</div>
+              <div class="dl-sub" data-en:"1996 GMX revision with 14 MHz and 1 MB RAM controller. SMUC expansion bus pinout included." data-ru="Ревизия GMX 1996, 14 МГц, контроллер 1 МБ ОЗУ, распиновка шины SMUC.">1996 GMX revision, 14 MHz, 1 MB RAM controller.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag cyan">PDF</span><span class="tag red">GMX</span></div>
+            <div class="dl-size">2.1 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">🗂️</div>
+            <div>
+              <div class="dl-title" data-en="PCB Layout Files (Gerber)" data-ru="Файлы разводки платы (Gerber)">PCB Layout Files (Gerber)</div>
+              <div class="dl-sub" data-en="Gerber files for all revisions. Suitable for PCB manufacturing." data-ru="Gerber-файлы для всех ревизий. Пригодны для производства плат.">Gerber files for all revisions.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag green">GERBER</span><span class="tag yellow">ZIP</span></div>
+            <div class="dl-size">4.8 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROMs -->
+    <div class="hw-panel" id="tab-roms">
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:var(--sp-5)" data-en="ROM dumps for all official ZS Scorpion releases. Use with emulators (Unreal Speccy, ZXMAK2) or for EPROM programming." data-ru="Дампы ПЗУ для всех официальных версий ZS Scorpion. Используйте с эмуляторами или для прошивки EPROM.">ROM dumps for all official ZS Scorpion releases.</p>
+      <table class="rom-table">
+        <thead>
+          <tr>
+            <th data-en="ROM" data-ru="ПЗУ">ROM</th>
+            <th data-en="Description" data-ru="Описание">Description</th>
+            <th data-en="Size" data-ru="Размер">Size</th>
+            <th data-en="MD5" data-ru="MD5">MD5</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>scorp0.rom</td>
+            <td>
+              <span data-en="Scorpion 256 ROM v1.0 — original 1991 release. Pages 0-3, includes Sinclair 48K basic." data-ru="Scorpion 256 ПЗУ v1.0 — оригинальный выпуск 1991 года. Страницы 0-3, базовый Sinclair 48K.">Scorpion 256 ROM v1.0 — original 1991 release.</span>
+              <code>scorp0.rom</code>
+            </td>
+            <td><span class="tag yellow">16 KB</span></td>
+            <td style="font-family:var(--font-code);font-size:10px;color:var(--text-muted)">a3a0b...</td>
+            <td><a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="↓ ROM" data-ru="↓ ПЗУ">↓ ROM</a></td>
+          </tr>
+          <tr>
+            <td>scorp1.rom</td>
+            <td>
+              <span data-en="Scorpion 256 ROM v1.x — 128K BASIC, TR-DOS 5.01 stub, Scorpion service menu." data-ru="Scorpion 256 ПЗУ v1.x — 128K BASIC, заглушка TR-DOS 5.01, сервисное меню Scorpion.">ROM v1.x — 128K BASIC, TR-DOS 5.01 stub.</span>
+              <code>scorp1.rom</code>
+            </td>
+            <td><span class="tag yellow">16 KB</span></td>
+            <td style="font-family:var(--font-code);font-size:10px;color:var(--text-muted)">b2f14...</td>
+            <td><a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="↓ ROM" data-ru="↓ ПЗУ">↓ ROM</a></td>
+          </tr>
+          <tr>
+            <td>trdos503.rom</td>
+            <td>
+              <span data-en="TR-DOS v5.03 — official Beta 128 operating system. Most stable version for Scorpion." data-ru="TR-DOS v5.03 — официальная ОС Beta 128. Самая стабильная версия для Scorpion.">TR-DOS v5.03 — Beta 128 OS, most stable.</span>
+              <code>trdos503.rom</code>
+            </td>
+            <td><span class="tag yellow">16 KB</span></td>
+            <td style="font-family:var(--font-code);font-size:10px;color:var(--text-muted)">e212a...</td>
+            <td><a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="↓ ROM" data-ru="↓ ПЗУ">↓ ROM</a></td>
+          </tr>
+          <tr>
+            <td>scorp294.rom</td>
+            <td>
+              <span data-en="Scorpion ROM v2.94 — recommended production version. Fixed timing, extended paging." data-ru="ПЗУ Scorpion v2.94 — рекомендуемая версия. Исправленный тайминг, расширенная страничная адресация.">ROM v2.94 — recommended production version.</span>
+              <code>scorp294.rom</code>
+            </td>
+            <td><span class="tag red">64 KB</span></td>
+            <td style="font-family:var(--font-code);font-size:10px;color:var(--text-muted)">d7c8f...</td>
+            <td><a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="↓ ROM" data-ru="↓ ПЗУ">↓ ROM</a></td>
+          </tr>
+          <tr>
+            <td>scorpGMX.rom</td>
+            <td>
+              <span data-en="Scorpion GMX ROM — 14 MHz support, 1 MB paging, built-in monitor and diagnostics." data-ru="ПЗУ Scorpion GMX — поддержка 14 МГц, страничная адресация 1 МБ, встроенный монитор и диагностика.">GMX ROM — 14 MHz, 1 MB paging, diagnostics.</span>
+              <code>scorpGMX.rom</code>
+            </td>
+            <td><span class="tag red">64 KB</span></td>
+            <td style="font-family:var(--font-code);font-size:10px;color:var(--text-muted)">1a9be...</td>
+            <td><a href="#" class="btn" onclick="return false" style="font-size:7px" data-en="↓ ROM" data-ru="↓ ПЗУ">↓ ROM</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:var(--sp-6)">
+        <a href="#" class="btn yellow" onclick="return false" data-en="↓ Download All ROMs (.zip, 112 KB)" data-ru="↓ Скачать все ПЗУ (.zip, 112 КБ)">↓ Download All ROMs (.zip, 112 KB)</a>
+      </div>
+    </div>
+
+    <!-- I/O PORTS -->
+    <div class="hw-panel" id="tab-ports">
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:var(--sp-5)" data-en="ZS Scorpion I/O port map. Ports are decoded by address lines; check hardware revision notes for GMX-specific extensions." data-ru="Карта портов ввода/вывода ZS Scorpion. Порты декодируются по адресным линиям; проверьте примечания для GMX.">ZS Scorpion I/O port map.</p>
+      <table class="port-table">
+        <thead>
+          <tr>
+            <th data-en="PORT (hex)" data-ru="ПОРТ (hex)">PORT (hex)</th>
+            <th data-en="DIRECTION" data-ru="НАПРАВЛЕНИЕ">DIR</th>
+            <th data-en="FUNCTION" data-ru="ФУНКЦИЯ">FUNCTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>#FE</td><td><span class="tag green">R/W</span></td><td data-en="ULA — border colour / keyboard / beeper / tape" data-ru="ULA — цвет бордюра / клавиатура / бипер / магнитофон">ULA — border / keyboard / beeper / tape</td></tr>
+          <tr><td>#FD (A15=0)</td><td><span class="tag yellow">W</span></td><td data-en="AY-3-8910 register select / data write" data-ru="AY-3-8910 выбор регистра / запись данных">AY-3-8910 register select / data write</td></tr>
+          <tr><td>#7FFD</td><td><span class="tag yellow">W</span></td><td data-en="128K memory paging — ROM, RAM bank, screen, lock" data-ru="128K страничная адресация — ПЗУ, банк ОЗУ, экран, блокировка">128K memory paging (ROM, bank, screen, lock)</td></tr>
+          <tr><td>#1FFD</td><td><span class="tag yellow">W</span></td><td data-en="Scorpion extended paging — ROM upper bits, turbo, disk motor" data-ru="Расширенная страничная адресация Scorpion — старшие биты ПЗУ, турбо, мотор дисковода">Scorpion extended paging — turbo, disk motor</td></tr>
+          <tr><td>#FF77</td><td><span class="tag yellow">W</span></td><td data-en="Scorpion 256K memory page register — selects 64K window" data-ru="Регистр страниц памяти Scorpion 256K — выбирает окно 64 КБ">Scorpion 256K memory page register</td></tr>
+          <tr><td>#1F</td><td><span class="tag green">R</span></td><td data-en="Kempston Joystick interface" data-ru="Интерфейс джойстика Kempston">Kempston Joystick</td></tr>
+          <tr><td>#3F</td><td><span class="tag green">R/W</span></td><td data-en="Beta 128 TR-DOS — FDC WD1793 command/status" data-ru="Beta 128 TR-DOS — команда/статус FDC WD1793">Beta 128 — FDC WD1793 command/status</td></tr>
+          <tr><td>#5F</td><td><span class="tag green">R/W</span></td><td data-en="Beta 128 — track register" data-ru="Beta 128 — регистр дорожки">Beta 128 — track register</td></tr>
+          <tr><td>#7F</td><td><span class="tag green">R/W</span></td><td data-en="Beta 128 — sector register" data-ru="Beta 128 — регистр сектора">Beta 128 — sector register</td></tr>
+          <tr><td>#FF</td><td><span class="tag green">R/W</span></td><td data-en="Beta 128 — data register / system register" data-ru="Beta 128 — регистр данных / системный регистр">Beta 128 — data / system register</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MANUALS -->
+    <div class="hw-panel" id="tab-manuals">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">📖</div>
+            <div>
+              <div class="dl-title" data-en="Scorpion 256 User Manual (RU)" data-ru="Руководство пользователя Scorpion 256 (RU)">Scorpion 256 User Manual</div>
+              <div class="dl-sub" data-en="Original Russian-language manual, scanned. 48 pages covering BIOS setup, TR-DOS usage, expansion." data-ru="Оригинальное руководство на русском языке, сканирование. 48 страниц: настройка BIOS, TR-DOS, расширения.">Original Russian manual. 48 pages.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag cyan">PDF</span><span class="tag">RU</span></div>
+            <div class="dl-size">8.4 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">📖</div>
+            <div>
+              <div class="dl-title" data-en="TR-DOS 5.03 Reference (RU/EN)" data-ru="Справочник TR-DOS 5.03 (RU/EN)">TR-DOS 5.03 Reference</div>
+              <div class="dl-sub" data-en="Complete TR-DOS command reference with system call table. English translation included." data-ru="Полный справочник команд TR-DOS с таблицей системных вызовов. Включён английский перевод.">Full TR-DOS command reference, bilingual.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag cyan">PDF</span><span class="tag green">EN+RU</span></div>
+            <div class="dl-size">3.2 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon">📖</div>
+            <div>
+              <div class="dl-title" data-en="GMX Technical Reference" data-ru="Технический справочник GMX">GMX Technical Reference</div>
+              <div class="dl-sub" data-en="GMX-specific paging extensions, SMUC bus specification, 14 MHz programming notes." data-ru="Расширения страничной адресации GMX, спецификация шины SMUC, заметки по программированию на 14 МГц.">GMX paging, SMUC bus, 14 MHz notes.</div>
+            </div>
+          </div>
+          <div class="dl-meta">
+            <div><span class="tag red">PDF</span><span class="tag">GMX</span></div>
+            <div class="dl-size">2.8 MB</div>
+            <a href="#" class="btn" onclick="return false" data-en="Download" data-ru="Скачать">Download</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div><div class="brand-footer">ZS SCORPION 256</div></div>
+  <div style="font-size:12px;color:var(--text-muted)">Saint Petersburg · Est. 1991</div>
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.hw-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.hw-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  const hash = '#'+id;
+  history.replaceState(null,'',hash);
+}
+// Restore tab from hash
+const h = location.hash.replace('#','');
+if (h) {
+  const btn = [...document.querySelectorAll('.hw-tab')].find(b=>b.onclick.toString().includes("'"+h+"'"));
+  if (btn) showTab(h, btn);
+}
+
+function setLang(lang){
+  localStorage.setItem('zs-lang',lang);
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.getElementById('btn-ru').classList.toggle('active',lang==='ru');
+  document.querySelectorAll('[data-en],[data-ru]').forEach(el=>{
+    const en=el.getAttribute('data-en'),ru=el.getAttribute('data-ru');
+    if(en&&ru)el.textContent=lang==='ru'?ru:en;
+  });
+}
+const sl=localStorage.getItem('zs-lang')||'en';
+document.getElementById('btn-'+sl).classList.add('active');
+if(sl==='ru')setLang('ru');
+</script>
+</body>
+</html>

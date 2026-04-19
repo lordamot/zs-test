@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZS Scorpion 256 — Software</title>
+<link rel="stylesheet" href="scorpion.css">
+<style>
+.search-row {
+  display: flex; gap: var(--sp-3); align-items: center;
+  margin-bottom: var(--sp-5); flex-wrap: wrap;
+}
+.search-input {
+  font-family: var(--font-mono); font-size: 13px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); padding: var(--sp-2) var(--sp-4);
+  flex: 1; min-width: 200px; outline: none;
+  transition: border-color 150ms;
+}
+.search-input:focus { border-color: var(--border-bright); }
+.search-input::placeholder { color: var(--text-muted); }
+
+.cat-tabs {
+  display: flex; gap: 0; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-6);
+}
+.cat-tab {
+  font-family: var(--font-pixel); font-size: 7px;
+  background: transparent; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-muted); padding: var(--sp-3) var(--sp-4);
+  cursor: pointer; transition: all 150ms;
+  white-space: nowrap;
+}
+.cat-tab:hover { color: var(--text); }
+.cat-tab.active { color: var(--accent-b); border-bottom-color: var(--accent-b); }
+
+.software-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+.sw-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--sp-4);
+  align-items: center;
+  transition: border-color 180ms;
+}
+.sw-item:hover { border-color: var(--border-bright); }
+.sw-icon {
+  width: 64px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; background: var(--surface-2);
+  border: 1px solid var(--border); flex-shrink: 0;
+}
+.sw-meta { min-width: 0; }
+.sw-title {
+  font-family: var(--font-pixel); font-size: 9px;
+  color: var(--accent-b); margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sw-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+.sw-tags { margin-top: 6px; }
+.sw-actions { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-end; flex-shrink: 0; }
+.sw-size { font-family: var(--font-pixel); font-size: 6px; color: var(--text-muted); }
+
+.count-badge {
+  font-family: var(--font-pixel); font-size: 7px;
+  background: rgba(0,215,215,0.1); border: 1px solid var(--border);
+  color: var(--accent-b); padding: 2px 6px; margin-left: var(--sp-2);
+}
+</style>
+</head>
+<body>
+<div class="spectrum-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<nav class="site-nav">
+  <a href="index.html" class="brand">ZS <span>SCORPION</span> 256</a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-en="Home" data-ru="Главная">Home</a></li>
+    <li><a href="history.html" data-en="History" data-ru="История">History</a></li>
+    <li><a href="gallery.html" data-en="Gallery" data-ru="Галерея">Gallery</a></li>
+    <li><a href="software.html" class="active" data-en="Software" data-ru="Программы">Software</a></li>
+    <li><a href="hardware.html" data-en="Hardware" data-ru="Железо">Hardware</a></li>
+    <li><a href="mods.html" data-en="Mods" data-ru="Модификации">Mods</a></li>
+    <li><a href="credits.html" data-en="Credits" data-ru="Авторы">Credits</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="setLang('ru')" id="btn-ru">RU</button>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow" data-en="ARCHIVE / SOFTWARE" data-ru="АРХИВ / ПРОГРАММЫ">ARCHIVE / SOFTWARE</div>
+      <h1 data-en="Software Collection" data-ru="Коллекция программ">Software Collection<span class="cursor green"></span></h1>
+      <p data-en="Games, demos, system utilities, and applications. Disk images in .trd / .scl format, compatible with TR-DOS 5.03." data-ru="Игры, демо, системные утилиты и приложения. Образы дисков в формате .trd / .scl, совместимые с TR-DOS 5.03.">Games, demos, system utilities, and applications. Disk images in .trd / .scl format, compatible with TR-DOS 5.03.</p>
+    </div>
+
+    <div class="search-row">
+      <input class="search-input" id="sw-search" type="text" placeholder="SEARCH SOFTWARE..." oninput="renderSoftware()" autocomplete="off">
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="setTab('all',this)">
+        <span data-en="ALL" data-ru="ВСЕ">ALL</span> <span class="count-badge" id="count-all">0</span>
+      </button>
+      <button class="cat-tab" onclick="setTab('game',this)">
+        <span data-en="GAMES" data-ru="ИГРЫ">GAMES</span> <span class="count-badge" id="count-game">0</span>
+      </button>
+      <button class="cat-tab" onclick="setTab('demo',this)">
+        <span data-en="DEMOS" data-ru="ДЕМО">DEMOS</span> <span class="count-badge" id="count-demo">0</span>
+      </button>
+      <button class="cat-tab" onclick="setTab('util',this)">
+        <span data-en="UTILITIES" data-ru="УТИЛИТЫ">UTILITIES</span> <span class="count-badge" id="count-util">0</span>
+      </button>
+      <button class="cat-tab" onclick="setTab('app',this)">
+        <span data-en="APPS" data-ru="ПРИЛОЖЕНИЯ">APPS</span> <span class="count-badge" id="count-app">0</span>
+      </button>
+    </div>
+
+    <div class="software-list" id="sw-list"></div>
+    <div id="sw-empty" style="display:none;padding:var(--sp-8);text-align:center;color:var(--text-muted);font-family:var(--font-pixel);font-size:8px;">NO RESULTS FOUND</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div><div class="brand-footer">ZS SCORPION 256</div></div>
+  <div style="font-size:12px;color:var(--text-muted)">Saint Petersburg · Est. 1991</div>
+</footer>
+
+<script>
+const SW = [
+  { cat:'game', icon:'🎮', title:'Dizzy — Prince of the Yolkfolk', year:1991, dev:'Codemasters / Russian port', tags:['scorpion','128k','game'], desc_en:'Classic egg-adventure. Scorpion version uses 256K RAM for extra levels and improved music via AY chip.', desc_ru:'Классическое яичное приключение. Версия для Scorpion использует 256 КБ ОЗУ для дополнительных уровней.', size:'180 KB', fmt:'.trd' },
+  { cat:'demo', icon:'💫', title:'Demo — Imagina 2003 Invitation', year:2003, dev:'CPU / Flash Inc.', tags:['scorpion','demo','256k','turbo'], desc_en:'Multi-part demo produced for Imagina demoparty. Requires Scorpion GMX or turbo mode (7 MHz minimum).', desc_ru:'Многочастное демо для демопати Imagina. Требует Scorpion GMX или турборежим.', size:'240 KB', fmt:'.trd' },
+  { cat:'util', icon:'🔧', title:'TR-DOS Commander v4.1', year:1995, dev:'V. Romanow', tags:['trdos','util','file-manager'], desc_en:'Two-panel file manager for TR-DOS. Copy, move, delete, rename, hex-view disk sectors. Scorpion 256K aware.', desc_ru:'Двухпанельный файловый менеджер TR-DOS. Копирование, перемещение, удаление, просмотр секторов в hex.', size:'48 KB', fmt:'.scl' },
+  { cat:'game', icon:'🎮', title:'Elite', year:1992, dev:'D. Braben / Russian 128K', tags:['game','128k','classic'], desc_en:'The definitive Russian port of Elite for 128K/Scorpion. Smooth vector graphics at 3.5 MHz, extra AY music.', desc_ru:'Лучший российский порт Elite для 128K/Scorpion. Плавная векторная графика, дополнительная музыка AY.', size:'128 KB', fmt:'.trd' },
+  { cat:'app', icon:'📝', title:'ZX-Word v2.0', year:1994, dev:'K. Kovalev', tags:['app','word-processor','256k'], desc_en:'Word processor with cyrillic support, uses the full 256 KB Scorpion address space for large documents.', desc_ru:'Текстовый процессор с поддержкой кириллицы. Использует все 256 КБ адресного пространства Scorpion.', size:'96 KB', fmt:'.scl' },
+  { cat:'demo', icon:'💫', title:'Refresh — 4KB Intro', year:2001, dev:'Extreme', tags:['demo','4k','intro'], desc_en:'Award-winning 4 KB intro. Realtime 3D on a Z80. Best viewed at 14 MHz on GMX, but runs on stock hardware.', desc_ru:'Удостоенный награды 4 КБ интро. 3D в реальном времени на Z80. Лучше на GMX 14 МГц.', size:'4 KB', fmt:'.scl' },
+  { cat:'util', icon:'🖥️', title:'Monitor / Debugger v1.5', year:1993, dev:'Scorpion Research', tags:['util','debug','monitor'], desc_en:'Official Scorpion machine-code monitor and debugger. ROM-resident version also available. Supports all paging modes.', desc_ru:'Официальный монитор и отладчик машинного кода Scorpion. Есть версия в ПЗУ. Поддерживает все режимы страничной адресации.', size:'32 KB', fmt:'.scl' },
+  { cat:'game', icon:'🎮', title:'Lemmings', year:1993, dev:'DMA Design / Russian port', tags:['game','128k','puzzle'], desc_en:'Full Russian port of Lemmings with all 30 levels. Uses 128K memory for smooth multi-sprite animation.', desc_ru:'Полный российский порт Lemmings со всеми 30 уровнями. Использует 128 КБ для плавной анимации спрайтов.', size:'196 KB', fmt:'.trd' },
+  { cat:'app', icon:'📐', title:'SpeccyCAD v1.2', year:1996, dev:'MagicSoft', tags:['app','cad','256k'], desc_en:'2D CAD/schematic drawing tool. Scorpion 256K version supports larger drawings and higher resolution output.', desc_ru:'2D САПР для черчения схем. Версия для Scorpion 256K поддерживает большие чертежи.', size:'120 KB', fmt:'.scl' },
+  { cat:'demo', icon:'💫', title:'Chromatron — Demo 1998', year:1998, dev:'Reanimator', tags:['demo','music','scorpion'], desc_en:'Music demo featuring 6-channel AY playback via General Sound expansion. Visual waveform display.', desc_ru:'Музыкальное демо: воспроизведение 6-канального AY через General Sound. Визуализация волны.', size:'164 KB', fmt:'.trd' },
+];
+
+let currentTab = 'all';
+
+function setTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSoftware();
+}
+
+function renderSoftware() {
+  const query = document.getElementById('sw-search').value.toLowerCase();
+  const lang = localStorage.getItem('zs-lang') || 'en';
+  const filtered = SW.filter(s => {
+    const matchCat = currentTab === 'all' || s.cat === currentTab;
+    const matchQ = !query || s.title.toLowerCase().includes(query) || s.dev.toLowerCase().includes(query);
+    return matchCat && matchQ;
+  });
+
+  // Update counts
+  ['game','demo','util','app'].forEach(c => {
+    document.getElementById('count-' + c).textContent = SW.filter(s=>s.cat===c).length;
+  });
+  document.getElementById('count-all').textContent = SW.length;
+
+  const list = document.getElementById('sw-list');
+  const empty = document.getElementById('sw-empty');
+  if (!filtered.length) { list.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  list.innerHTML = filtered.map(s => `
+    <div class="sw-item">
+      <div class="sw-icon">${s.icon}</div>
+      <div class="sw-meta">
+        <div class="sw-title">${s.title.toUpperCase()}</div>
+        <p class="sw-desc">${lang === 'ru' ? s.desc_ru : s.desc_en}</p>
+        <div class="sw-tags">
+          ${s.tags.map(t => `<span class="tag cyan">${t}</span>`).join('')}
+          <span class="tag yellow">${s.year}</span>
+          <span class="tag" style="color:var(--text-muted)">${s.dev}</span>
+        </div>
+      </div>
+      <div class="sw-actions">
+        <a href="#" class="btn" onclick="return false" title="Download ${s.fmt}">↓ ${s.fmt}</a>
+        <span class="sw-size">${s.size}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderSoftware();
+
+function setLang(lang){
+  localStorage.setItem('zs-lang',lang);
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.getElementById('btn-ru').classList.toggle('active',lang==='ru');
+  document.querySelectorAll('[data-en],[data-ru]').forEach(el=>{
+    const en=el.getAttribute('data-en'),ru=el.getAttribute('data-ru');
+    if(en&&ru)el.textContent=lang==='ru'?ru:en;
+  });
+  renderSoftware();
+}
+const sl=localStorage.getItem('zs-lang')||'en';
+document.getElementById('btn-'+sl).classList.add('active');
+if(sl==='ru')setLang('ru');
+</script>
+</body>
+</html>

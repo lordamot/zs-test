@@ -1,0 +1,314 @@
+/* ============================================================
+   ZS Scorpion 256 — Shared Stylesheet
+   ZX Spectrum retro aesthetic
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ZX Spectrum palette */
+  --zx-black:    #000000;
+  --zx-blue:     #0000D7;
+  --zx-red:      #D70000;
+  --zx-magenta:  #D700D7;
+  --zx-green:    #00D700;
+  --zx-cyan:     #00D7D7;
+  --zx-yellow:   #D7D700;
+  --zx-white:    #D7D7D7;
+  /* Bright variants */
+  --zx-b-blue:    #0000FF;
+  --zx-b-red:     #FF0000;
+  --zx-b-magenta: #FF00FF;
+  --zx-b-green:   #00FF00;
+  --zx-b-cyan:    #00FFFF;
+  --zx-b-yellow:  #FFFF00;
+  --zx-b-white:   #FFFFFF;
+
+  /* Semantic */
+  --bg:          #0a0a0a;
+  --surface:     #111111;
+  --surface-2:   #1a1a1a;
+  --border:      rgba(0, 215, 215, 0.18);
+  --border-bright: rgba(0, 215, 215, 0.45);
+  --text:        #D7D7D7;
+  --text-muted:  #8a8a8a;
+  --accent:      #00D7D7;
+  --accent-b:    #00FFFF;
+  --accent-y:    #D7D700;
+  --accent-yb:   #FFFF00;
+  --accent-r:    #D70000;
+  --accent-rb:   #FF0000;
+  --accent-g:    #00D700;
+  --accent-gb:   #00FF00;
+
+  /* Fonts */
+  --font-pixel:  'Press Start 2P', monospace;
+  --font-mono:   'Share Tech Mono', 'JetBrains Mono', monospace;
+  --font-code:   'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 40px; --sp-8: 48px;
+  --sp-9: 64px; --sp-10: 80px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: none;  /* keep pixel-crisp */
+}
+
+/* ---- CRT overlay ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* Subtle screen flicker */
+@keyframes flicker {
+  0%, 97%, 100% { opacity: 1; }
+  98% { opacity: 0.96; }
+  99% { opacity: 0.99; }
+}
+body { animation: flicker 8s infinite; }
+
+/* ---- Typography ---- */
+h1, h2, h3 { font-family: var(--font-pixel); line-height: 1.4; text-wrap: balance; }
+
+h1 { font-size: clamp(14px, 2.5vw, 22px); color: var(--accent-b); text-shadow: 0 0 20px rgba(0,255,255,0.5); }
+h2 { font-size: clamp(11px, 1.8vw, 16px); color: var(--accent-yb); margin-bottom: var(--sp-5); }
+h3 { font-size: clamp(9px, 1.2vw, 12px); color: var(--accent-b); margin-bottom: var(--sp-3); }
+
+p { margin-bottom: var(--sp-4); text-wrap: pretty; }
+a { color: var(--accent-b); text-decoration: none; transition: color 120ms; }
+a:hover { color: var(--accent-yb); text-shadow: 0 0 8px rgba(255,255,0,0.4); }
+code { font-family: var(--font-code); font-size: 0.9em; color: var(--accent-gb); }
+
+/* ---- Layout ---- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--sp-6);
+}
+
+/* ---- Top nav ---- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  padding: var(--sp-3) var(--sp-6);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.site-nav .brand {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--accent-b);
+  text-shadow: 0 0 14px rgba(0,255,255,0.6);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.site-nav .brand span { color: var(--accent-yb); }
+
+.nav-links {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid transparent;
+  transition: all 150ms;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--accent-b);
+  border-color: var(--border-bright);
+  text-shadow: 0 0 8px rgba(0,255,255,0.5);
+}
+
+/* Lang toggle */
+.lang-toggle {
+  margin-left: auto;
+  display: flex;
+  gap: var(--sp-2);
+}
+.lang-toggle button {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: var(--sp-1) var(--sp-2);
+  cursor: pointer;
+  transition: all 150ms;
+}
+.lang-toggle button.active,
+.lang-toggle button:hover {
+  color: var(--accent-yb);
+  border-color: var(--accent-y);
+}
+
+/* ---- Page header ---- */
+.page-header {
+  padding: var(--sp-8) 0 var(--sp-6);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--sp-7);
+}
+.page-header .eyebrow {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--accent-r);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--sp-3);
+}
+.page-header h1 { margin-bottom: var(--sp-3); }
+.page-header p { color: var(--text-muted); max-width: 640px; }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--sp-5);
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 0 20px rgba(0,215,215,0.08);
+}
+
+/* ---- Pixel divider ---- */
+.px-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--sp-6) 0;
+}
+.px-divider.bright { border-color: var(--border-bright); }
+
+/* ---- Spectrum color strip ---- */
+.spectrum-strip {
+  display: flex;
+  height: 4px;
+  width: 100%;
+}
+.spectrum-strip span {
+  flex: 1;
+}
+.spectrum-strip span:nth-child(1) { background: #0000D7; }
+.spectrum-strip span:nth-child(2) { background: #D70000; }
+.spectrum-strip span:nth-child(3) { background: #D700D7; }
+.spectrum-strip span:nth-child(4) { background: #00D700; }
+.spectrum-strip span:nth-child(5) { background: #00D7D7; }
+.spectrum-strip span:nth-child(6) { background: #D7D700; }
+.spectrum-strip span:nth-child(7) { background: #D7D7D7; }
+
+/* ---- Tag/badge ---- */
+.tag {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  padding: 3px 6px;
+  border: 1px solid currentColor;
+  margin-right: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.tag.cyan  { color: var(--accent-b); }
+.tag.yellow { color: var(--accent-yb); }
+.tag.green { color: var(--accent-gb); }
+.tag.red   { color: var(--accent-rb); }
+.tag.magenta { color: #FF00FF; }
+
+/* ---- Button ---- */
+.btn {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent-b);
+  padding: var(--sp-2) var(--sp-4);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 150ms;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--accent);
+  color: var(--zx-black);
+  box-shadow: 0 0 16px rgba(0,215,215,0.4);
+}
+.btn.yellow {
+  border-color: var(--accent-y);
+  color: var(--accent-yb);
+}
+.btn.yellow:hover {
+  background: var(--accent-y);
+  color: var(--zx-black);
+}
+
+/* ---- Blinking cursor ---- */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor { display: inline-block; width: 10px; height: 1.1em; background: var(--accent-b); vertical-align: middle; animation: blink 1s step-end infinite; margin-left: 2px; }
+.cursor.yellow { background: var(--accent-yb); }
+.cursor.white  { background: var(--zx-b-white); }
+
+/* ---- Footer ---- */
+.site-footer {
+  margin-top: var(--sp-10);
+  border-top: 1px solid var(--border);
+  padding: var(--sp-6) var(--sp-6) var(--sp-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.site-footer .brand-footer {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--accent-b);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--sp-4); }
+  .site-nav { padding: var(--sp-3) var(--sp-4); gap: var(--sp-3); }
+  .nav-links { gap: var(--sp-3); }
+}

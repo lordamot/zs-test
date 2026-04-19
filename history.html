@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZS Scorpion 256 — History</title>
+<link rel="stylesheet" href="scorpion.css">
+<style>
+.timeline { position: relative; padding-left: 48px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 16px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(0,215,215,0.1) 100%);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--sp-8);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -38px; top: 6px;
+  width: 10px; height: 10px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 8px rgba(0,215,215,0.5);
+  transform: rotate(45deg);
+}
+.timeline-year {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--accent-yb);
+  margin-bottom: var(--sp-2);
+  text-shadow: 0 0 10px rgba(255,255,0,0.3);
+}
+.timeline-title {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--accent-b);
+  margin-bottom: var(--sp-3);
+  line-height: 1.6;
+}
+.timeline-body {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 620px;
+}
+.timeline-tags { margin-top: var(--sp-3); }
+.rev-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-4);
+}
+.rev-block h3 {
+  font-size: 9px;
+  color: var(--accent-yb);
+  margin-bottom: var(--sp-3);
+}
+.rev-list {
+  list-style: none;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 2;
+}
+.rev-list li::before {
+  content: '▸ ';
+  color: var(--accent);
+}
+.highlight-box {
+  border-left: 3px solid var(--accent);
+  padding: var(--sp-4) var(--sp-5);
+  background: rgba(0,215,215,0.04);
+  margin: var(--sp-5) 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.highlight-box strong { color: var(--accent-b); }
+</style>
+</head>
+<body>
+<div class="spectrum-strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<nav class="site-nav">
+  <a href="index.html" class="brand">ZS <span>SCORPION</span> 256</a>
+  <ul class="nav-links">
+    <li><a href="index.html" data-en="Home" data-ru="Главная">Home</a></li>
+    <li><a href="history.html" class="active" data-en="History" data-ru="История">History</a></li>
+    <li><a href="gallery.html" data-en="Gallery" data-ru="Галерея">Gallery</a></li>
+    <li><a href="software.html" data-en="Software" data-ru="Программы">Software</a></li>
+    <li><a href="hardware.html" data-en="Hardware" data-ru="Железо">Hardware</a></li>
+    <li><a href="mods.html" data-en="Mods" data-ru="Модификации">Mods</a></li>
+    <li><a href="credits.html" data-en="Credits" data-ru="Авторы">Credits</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <button onclick="setLang('ru')" id="btn-ru">RU</button>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow" data-en="ARCHIVE / HISTORY" data-ru="АРХИВ / ИСТОРИЯ">ARCHIVE / HISTORY</div>
+      <h1 data-en="The Scorpion Story" data-ru="История Scorpion">The Scorpion Story<span class="cursor"></span></h1>
+      <p data-en="How a team of engineers in Saint Petersburg built Russia's most capable ZX Spectrum clone — and kept it alive for over a decade." data-ru="Как команда инженеров из Санкт-Петербурга создала самый мощный советский клон ZX Spectrum.">How a team of engineers in Saint Petersburg built Russia's most capable ZX Spectrum clone — and kept it alive for over a decade.</p>
+    </div>
+
+    <div class="highlight-box">
+      <strong data-en="Background:" data-ru="Предыстория:">Background:</strong>
+      <span data-en=" The ZX Spectrum arrived in the USSR via unofficial channels in the mid-1980s. By 1988, dozens of clone designs were circulating. The Scorpion project aimed to be the definitive edition — fully compatible, more powerful, and actually manufacturable." data-ru=" ZX Spectrum попал в СССР через неофициальные каналы в середине 1980-х. К 1988 году существовали десятки клонов. Проект Scorpion ставил целью создать окончательную версию — полностью совместимую, более мощную и пригодную к производству."> The ZX Spectrum arrived in the USSR via unofficial channels in the mid-1980s. By 1988, dozens of clone designs were circulating. The Scorpion project aimed to be the definitive edition — fully compatible, more powerful, and actually manufacturable.</span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item" data-screen-label="1988 Origins">
+        <div class="timeline-year">1988</div>
+        <div class="timeline-title" data-en="THE LENINGRAD ZX ERA" data-ru="ЭПОХА LENINGRAD ZX">THE LENINGRAD ZX ERA</div>
+        <div class="timeline-body">
+          <span data-en>Early Soviet Spectrum clones like the Leningrad ZX 48K established a market. Engineers at informal cooperatives studied the original Sinclair schematics and began improving them. The lack of official distribution meant every clone was hand-assembled.</span>
+          <span data-ru style="display:none">Ранние советские клоны Spectrum, такие как Leningrad ZX 48K, сформировали рынок. Инженеры кооперативов изучали оригинальные схемы Sinclair и улучшали их. Отсутствие официальных поставок означало, что каждый клон собирался вручную.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag cyan">48K ERA</span>
+          <span class="tag yellow">LENINGRAD</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="1990 Design">
+        <div class="timeline-year">1990</div>
+        <div class="timeline-title" data-en="SCORPION PROJECT BEGINS" data-ru="НАЧАЛО ПРОЕКТА SCORPION">SCORPION PROJECT BEGINS</div>
+        <div class="timeline-body">
+          <span data-en>A small team around <strong style="color:var(--accent-b)">Konstantin Sviridov</strong> and colleagues at the Scorpion firm in Leningrad (soon Saint Petersburg) began designing a 128K-compatible clone with extended memory. The goal: 256 KB RAM, Beta 128 TR-DOS integration, and proper expansion bus.</span>
+          <span data-ru style="display:none">Небольшая команда во главе с <strong style="color:var(--accent-b)">Константином Свиридовым</strong> в фирме Scorpion в Ленинграде (вскоре Санкт-Петербурге) начала проектировать клон, совместимый со 128K, с расширенной памятью. Цель: 256 КБ ОЗУ, интеграция Beta 128 TR-DOS и полноценная шина расширения.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag cyan">DESIGN</span>
+          <span class="tag green">128K COMPAT</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="1991 First Release">
+        <div class="timeline-year">1991</div>
+        <div class="timeline-title" data-en="ZS SCORPION 256 — FIRST RELEASE" data-ru="ZS SCORPION 256 — ПЕРВЫЙ ВЫПУСК">ZS SCORPION 256 — FIRST RELEASE</div>
+        <div class="timeline-body">
+          <span data-en>The first ZS Scorpion 256 boards ship. The machine features a Z80A CPU, 256 KB RAM in a custom paging scheme, 64 KB ROM (including Scorpion BIOS and TR-DOS 5.03), and the Beta 128 floppy disk interface built in. Compatibility with Sinclair 48K and 128K software is near-perfect.</span>
+          <span data-ru style="display:none">Первые платы ZS Scorpion 256 поступают в продажу. Машина оснащена процессором Z80A, 256 КБ ОЗУ с нестандартной схемой страничной адресации, 64 КБ ПЗУ (BIOS Scorpion и TR-DOS 5.03) и встроенным интерфейсом Beta 128. Совместимость с ПО Sinclair 48K и 128K — почти идеальная.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag cyan">v1.0</span>
+          <span class="tag yellow">256K RAM</span>
+          <span class="tag green">TR-DOS 5.03</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="1993 Turbo">
+        <div class="timeline-year">1993</div>
+        <div class="timeline-title" data-en="TURBO MODE &amp; REVISIONS" data-ru="РЕЖИМ ТУРБО И РЕВИЗИИ">TURBO MODE &amp; REVISIONS</div>
+        <div class="timeline-body">
+          <span data-en>Hardware revisions introduce a switchable 7 MHz turbo mode, doubling CPU speed. The expansion connector becomes standardised, allowing third-party modules. A revised ROM (v2.94) fixes timing issues and adds Scorpion-specific paging extensions. The machine gains a cult following among demo scene groups.</span>
+          <span data-ru style="display:none">Аппаратные ревизии вводят переключаемый турборежим 7 МГц, удваивающий скорость ЦП. Разъём расширения стандартизируется, открывая путь для сторонних модулей. Обновлённое ПЗУ (v2.94) исправляет проблемы тайминга и добавляет расширения страничной адресации. Машина приобретает культовый статус среди демосценеров.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag yellow">7 MHz</span>
+          <span class="tag cyan">ROM v2.94</span>
+          <span class="tag magenta">DEMO SCENE</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="1995 Peak">
+        <div class="timeline-year">1994 – 1997</div>
+        <div class="timeline-title" data-en="PEAK PRODUCTION &amp; SOFTWARE ECOSYSTEM" data-ru="ПИК ПРОИЗВОДСТВА И ЭКОСИСТЕМА ПО">PEAK PRODUCTION &amp; SOFTWARE ECOSYSTEM</div>
+        <div class="timeline-body">
+          <span data-en>The Scorpion becomes the dominant Russian Spectrum platform. Software publishers begin targeting Scorpion-specific features — 256 KB memory maps, turbo mode, and the General Sound card. Thousands of games, demos, and utilities are released. Production peaks at several thousand units per year.</span>
+          <span data-ru style="display:none">Scorpion становится доминирующей российской платформой Spectrum. Издатели начинают использовать специфические возможности Scorpion — 256 КБ памяти, турборежим и General Sound. Выходят тысячи игр, демо и утилит. Производство достигает нескольких тысяч единиц в год.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag green">PEAK ERA</span>
+          <span class="tag cyan">GENERAL SOUND</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="1996 GMX">
+        <div class="timeline-year">1996</div>
+        <div class="timeline-title" data-en="SCORPION GMX — 14 MHz UPGRADE" data-ru="SCORPION GMX — АПГРЕЙД ДО 14 МГц">SCORPION GMX — 14 MHz UPGRADE</div>
+        <div class="timeline-body">
+          <span data-en>The GMX revision pushes the Scorpion to 14 MHz — four times the original Spectrum speed. A new memory controller allows 1 MB RAM configurations. Additional ROM pages carry extended debugging and diagnostics tools. The GMX becomes the preferred platform for serious developers.</span>
+          <span data-ru style="display:none">Ревизия GMX разгоняет Scorpion до 14 МГц — в четыре раза быстрее оригинального Spectrum. Новый контроллер памяти допускает конфигурации с 1 МБ ОЗУ. Дополнительные страницы ПЗУ содержат расширенные инструменты отладки. GMX становится предпочтительной платформой для серьёзных разработчиков.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag red">14 MHz</span>
+          <span class="tag yellow">1 MB RAM</span>
+          <span class="tag cyan">GMX</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="2000 Decline">
+        <div class="timeline-year">1999 – 2003</div>
+        <div class="timeline-title" data-en="TWILIGHT YEARS" data-ru="ЗАКАТ ЭРЫ">TWILIGHT YEARS</div>
+        <div class="timeline-body">
+          <span data-en>PC prices fall dramatically. The Scorpion production winds down, though the community remains active. Final official boards are produced around 2001–2003. Demo groups continue releasing software well into the 2000s. The machine transitions from consumer product to collector's item.</span>
+          <span data-ru style="display:none">Цены на ПК резко падают. Производство Scorpion сворачивается, хотя сообщество остаётся активным. Последние официальные платы выпускаются около 2001–2003 годов. Демогруппы продолжают выпускать программы в 2000-х. Машина переходит из разряда потребительских товаров в коллекционные предметы.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag red">END OF PRODUCTION</span>
+          <span class="tag cyan">COMMUNITY ACTIVE</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-screen-label="2010 Revival">
+        <div class="timeline-year">2010 – present</div>
+        <div class="timeline-title" data-en="REVIVAL &amp; PRESERVATION" data-ru="ВОЗРОЖДЕНИЕ И СОХРАНЕНИЕ">REVIVAL &amp; PRESERVATION</div>
+        <div class="timeline-body">
+          <span data-en>FPGA implementations, emulators (Unreal Speccy, ZXBarrelman), and active collectors keep the Scorpion alive. ROMs, schematics, and software collections are digitised and shared. New hardware modifications and replacements are designed. The community continues to release demos and port games.</span>
+          <span data-ru style="display:none">FPGA-реализации, эмуляторы (Unreal Speccy, ZXBarrelman) и активные коллекционеры поддерживают жизнь Scorpion. ROМы, схемы и программные коллекции оцифровываются и публикуются. Разрабатываются новые аппаратные модификации. Сообщество продолжает выпускать демо и портировать игры.</span>
+        </div>
+        <div class="timeline-tags">
+          <span class="tag green">FPGA</span>
+          <span class="tag cyan">EMULATION</span>
+          <span class="tag yellow">COMMUNITY</span>
+        </div>
+      </div>
+
+    </div><!-- /timeline -->
+
+    <hr class="px-divider">
+
+    <section style="margin-top:var(--sp-7)">
+      <h2 data-en="HARDWARE REVISIONS" data-ru="АППАРАТНЫЕ РЕВИЗИИ">HARDWARE REVISIONS</h2>
+      <div class="rev-block">
+        <h3>ZS SCORPION 256 v1.x <span class="tag cyan" style="vertical-align:middle">1991</span></h3>
+        <ul class="rev-list">
+          <li data-en="Z80A @ 3.5 MHz, no turbo" data-ru="Z80A @ 3.5 МГц, без турбо">Z80A @ 3.5 MHz, no turbo</li>
+          <li data-en="256 KB RAM, 48 KB ROM + 16 KB service ROM" data-ru="256 КБ ОЗУ, 48 КБ ПЗУ + 16 КБ сервисное ПЗУ">256 KB RAM, 48 KB ROM + 16 KB service ROM</li>
+          <li data-en="Beta 128 FDD interface" data-ru="Интерфейс Beta 128">Beta 128 FDD interface</li>
+          <li data-en="Original Sinclair ULA or compatible" data-ru="Оригинальная ULA Sinclair или совместимая">Original Sinclair ULA or compatible</li>
+        </ul>
+      </div>
+      <div class="rev-block">
+        <h3>ZS SCORPION 256 v2.x <span class="tag yellow" style="vertical-align:middle">1993</span></h3>
+        <ul class="rev-list">
+          <li data-en="Z80A @ 3.5 / 7 MHz switchable" data-ru="Z80A @ 3.5 / 7 МГц (переключаемый)">Z80A @ 3.5 / 7 MHz switchable</li>
+          <li data-en="ROM v2.94 — fixed timing, extended paging" data-ru="ПЗУ v2.94 — исправленный тайминг, расширенная страничная адресация">ROM v2.94 — fixed timing, extended paging</li>
+          <li data-en="Improved expansion connector pinout" data-ru="Улучшенная распиновка разъёма расширения">Improved expansion connector pinout</li>
+          <li data-en="On-board AY-3-8910 sound" data-ru="Встроенный AY-3-8910">On-board AY-3-8910 sound</li>
+        </ul>
+      </div>
+      <div class="rev-block">
+        <h3>ZS SCORPION GMX <span class="tag red" style="vertical-align:middle">1996</span></h3>
+        <ul class="rev-list">
+          <li data-en="Z80 @ 3.5 / 7 / 14 MHz" data-ru="Z80 @ 3.5 / 7 / 14 МГц">Z80 @ 3.5 / 7 / 14 MHz</li>
+          <li data-en="Up to 1 MB RAM via extended memory controller" data-ru="До 1 МБ ОЗУ через расширенный контроллер памяти">Up to 1 MB RAM via extended memory controller</li>
+          <li data-en="SMUC expansion bus (IDE, modem, Ethernet modules)" data-ru="Шина расширения SMUC (IDE, модем, Ethernet)">SMUC expansion bus (IDE, modem, Ethernet modules)</li>
+          <li data-en="64 KB ROM with diagnostics and monitor" data-ru="64 КБ ПЗУ с диагностикой и монитором">64 KB ROM with diagnostics and monitor</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <div class="brand-footer">ZS SCORPION 256</div>
+    <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">A community archive.</div>
+  </div>
+  <div style="font-size:12px;color:var(--text-muted)">Saint Petersburg · Est. 1991</div>
+</footer>
+
+<script>
+function setLang(lang){
+  localStorage.setItem('zs-lang',lang);
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.getElementById('btn-ru').classList.toggle('active',lang==='ru');
+  document.querySelectorAll('[data-en],[data-ru]').forEach(el=>{
+    const en=el.getAttribute('data-en'),ru=el.getAttribute('data-ru');
+    if(el.tagName==='SPAN'&&el.hasAttribute('data-en')&&!ru){el.style.display=lang==='en'?'':'none';}
+    else if(el.tagName==='SPAN'&&el.hasAttribute('data-ru')&&!en){el.style.display=lang==='ru'?'':'none';}
+    else if(en&&ru){el.textContent=lang==='ru'?ru:en;}
+  });
+  document.querySelectorAll('span[data-en]').forEach(el=>{if(!el.getAttribute('data-ru'))el.style.display=lang==='en'?'':'none';});
+  document.querySelectorAll('span[data-ru]').forEach(el=>{if(!el.getAttribute('data-en'))el.style.display=lang==='ru'?'':'none';});
+}
+const sl=localStorage.getItem('zs-lang')||'en';
+document.getElementById('btn-'+sl).classList.add('active');
+if(sl==='ru')setLang('ru');
+</script>
+</body>
+</html>
